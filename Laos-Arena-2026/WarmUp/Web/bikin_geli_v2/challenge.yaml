@@ -1,0 +1,13 @@
+name: Bikin Admint Geli
+type: StaticContainer
+category: "Web"
+description: "Pokok gelitikin aja admintnya sampe dia geli"
+flags:
+  - "LA26{Udah_Panas_Kan_Mas?}"
+files:
+  - src: ./server/provided.js
+    dest: app.js
+deploy:
+  web:
+    build: .
+    expose: 3000/tcp

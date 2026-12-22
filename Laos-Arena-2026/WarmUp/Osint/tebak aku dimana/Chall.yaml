@@ -1,0 +1,11 @@
+name: Tebak aku dimana
+categories:
+  - osint
+flag: LA26{SA_MWA_Universitas_Diponegoro_-7.0489246_110.4389165_Semarang}
+description: "When yah final lagi, lihat gambar ini jadi kepengen final dan berjalan-jalan, kalian minat juga kah, coba cari dulu ini dimana
+format flag LA26{Nama_Bangunan_lat_long_Kota}
+contoh LA26{Rusunawa_Putra_-8.1645354_113.7167238_Jember}"
+authors:
+  - Ikantuk
+visible: true
+hints: []
