@@ -1,0 +1,6 @@
+services:
+  challenge:
+    build: .
+    ports:
+      - ${PORT:-5000}:1337
+    privileged: true
