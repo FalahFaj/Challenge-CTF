@@ -1,0 +1,1 @@
+hades{flag_on_remote}

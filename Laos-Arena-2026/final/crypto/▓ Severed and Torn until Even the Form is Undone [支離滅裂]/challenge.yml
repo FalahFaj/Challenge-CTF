@@ -1,0 +1,13 @@
+name: "▓ Severed and Torn until Even the Form is Undone [支離滅裂]"
+category: "Crypto"
+description: |
+  A message has been scattered by fate, shuffled again and again until its original meaning was lost. Not even the number of shuffles is known. So... can you still restore the message to its former glory?
+
+  Sometimes, chaos is but order waiting to be rediscovered.
+type: "StaticAttachment"
+value: 1000
+flags:
+  - "LA26{Raise and Laugh the Blade, Cry the Waterfall Like the Scent of Fallen Leaves_f2e7efd8}"
+author: "krgtw"
+provide: "./dist"
+

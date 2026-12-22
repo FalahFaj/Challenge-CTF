@@ -1,0 +1,13 @@
+name: "My Svelte Gweh"
+author: "Ikantuk"
+category: Web
+description: |
+  Ini web idle, tolong kalau mau majuin event jangan mendadak, panik semua
+type: "StaticContainer"
+value: 100
+flags:
+  - "LA26{Idle_Tolong_Kalau_Majuin_Event_Jangan_Mendadak_248935619}"
+provide: "./chall.zip"
+container:
+  containerImage: "rsctf/2/my-svelte-gweh:latest"
+  exposePort: 80

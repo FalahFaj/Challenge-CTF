@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  perpustakaan_unej:
+    build: .
+    container_name: pwn-perpustakaan_unej
+    ports:
+      - "4102:1337"
+    restart: unless-stopped

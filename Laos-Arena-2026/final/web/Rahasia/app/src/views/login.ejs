@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In — Secret Vault</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <% if (message) { %>
+                <p class="message-ok"><%= message %></p>
+            <% } %>
+
+            <% if (error) { %>
+                <p class="message-err"><%= error %></p>
+            <% } %>
+
+            <div class="panel">
+                <h2>Log In</h2>
+                <div class="divider"></div>
+
+                <form method="POST" action="/login">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="e.g. bard" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <input type="submit" value="Log In" class="button">
+                </form>
+
+                <div class="buttons" style="margin-top: 24px;">
+                    <a href="/" class="button" style="background: transparent; border-color: rgba(201,162,39,0.4); font-size: 0.9rem;">Return</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

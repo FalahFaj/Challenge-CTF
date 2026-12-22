@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Jejak di Balik Piksel"
+author: "LAOS Arena"
+category: "Forensics"
+description: |
+  Panitia menerima gambar liburan yang tampak normal. Namun, ukuran file sedikit lebih besar dari gambar sejenis.
+  Temukan pesan tersembunyi di dalamnya.
+  
+  Format Flag: LA26{...}
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{pixels_keep_secrets}"
+
+provide: "./dist"

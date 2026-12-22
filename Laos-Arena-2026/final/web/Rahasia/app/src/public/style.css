@@ -1,0 +1,364 @@
+/* ============================================================
+   MEDIEVAL THEME — Secret Vault
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&display=swap');
+
+:root {
+    --ink:        #1e1306;
+    --ink-soft:   #3d2817;
+    --parchment:  #f4e4c1;
+    --parch-dark: #e8d8a8;
+    --gold:       #c9a227;
+    --gold-bright:#f0d060;
+    --rust:       #8b3a1e;
+    --stone:      #2c241b;
+    --overlay:    rgba(18, 12, 6, 0.72);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Cinzel', serif;
+    color: var(--parchment);
+    background: #0d0804 url('/background.jpg') center center no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    z-index: 0;
+    pointer-events: none;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Page wrapper ------------------------------------------------ */
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 20px 48px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+}
+
+/* --- Typography -------------------------------------------------- */
+h1, h2, h3 {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.15rem;
+    color: var(--gold-bright);
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: var(--parchment);
+    opacity: 0.88;
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto 36px;
+}
+
+/* --- Ornamental divider ------------------------------------------ */
+.divider {
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 14px auto 28px;
+    position: relative;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: 0 0 6px rgba(201, 162, 39, 0.6);
+}
+
+.divider::before { left: -4px; }
+.divider::after  { right: -4px; }
+
+/* --- Panels / Cards ---------------------------------------------- */
+.panel {
+    background: rgba(30, 19, 6, 0.82);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    padding: 40px 36px;
+    box-shadow:
+        0 0 0 1px rgba(201, 162, 39, 0.3),
+        0 8px 32px rgba(0,0,0,0.6),
+        inset 0 0 40px rgba(201, 162, 39, 0.06);
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.panel::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201, 162, 39, 0.25);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* --- Form -------------------------------------------------------- */
+form {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    margin-bottom: -6px;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(244, 228, 193, 0.12);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    border-radius: 2px;
+    color: var(--parchment);
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25);
+    background: rgba(244, 228, 193, 0.18);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(244, 228, 193, 0.45);
+    font-style: italic;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* --- Buttons ----------------------------------------------------- */
+.button,
+button.button {
+    display: inline-block;
+    padding: 12px 32px;
+    background: linear-gradient(180deg, var(--rust), #6b2a14);
+    border: 2px solid var(--gold);
+    border-radius: 2px;
+    color: var(--parchment);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.button:hover,
+button.button:hover {
+    background: linear-gradient(180deg, #a64c26, #8b3a1e);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 14px rgba(201, 162, 39, 0.4), 0 6px 16px rgba(0,0,0,0.6);
+    transform: translateY(-1px);
+}
+
+.button:active,
+button.button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* --- Buttons row ------------------------------------------------- */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+/* --- Messages ---------------------------------------------------- */
+.message-ok {
+    color: #a8d47a;
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    text-shadow: 0 0 8px rgba(168, 212, 122, 0.4);
+}
+
+.message-err {
+    color: #e07a7a;
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    text-shadow: 0 0 8px rgba(224, 122, 122, 0.4);
+}
+
+/* --- Header bar (authenticated pages) ---------------------------- */
+.header {
+    max-width: 960px;
+    margin: 0 auto 20px;
+    padding: 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header .brand {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.25rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+
+/* --- Secret list ------------------------------------------------- */
+.secret-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.secret {
+    background: rgba(30, 19, 6, 0.86);
+    border: 2px solid var(--gold);
+    border-left: 5px solid var(--gold);
+    border-radius: 3px;
+    padding: 22px 26px;
+    text-align: left;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.secret::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(201, 162, 39, 0.18);
+    border-radius: 1px;
+    pointer-events: none;
+}
+
+.secret-id {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.78rem;
+    color: var(--gold);
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+
+.secret-date {
+    font-size: 0.82rem;
+    color: rgba(244, 228, 193, 0.55);
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.secret-content {
+    font-size: 1.05rem;
+    color: var(--parchment);
+    line-height: 1.7;
+    word-break: break-word;
+}
+
+.secret-content a {
+    color: var(--gold-bright);
+    text-decoration: underline;
+}
+
+/* --- Empty state ------------------------------------------------- */
+.empty {
+    color: rgba(244, 228, 193, 0.6);
+    font-style: italic;
+    font-size: 1.05rem;
+    padding: 30px;
+}
+
+/* --- Scrollbar --------------------------------------------------- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #0d0804;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--rust);
+    border-radius: 4px;
+}
+
+/* --- Responsive -------------------------------------------------- */
+@media (max-width: 560px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.4rem; }
+    .panel { padding: 28px 20px; }
+    .buttons { flex-direction: column; align-items: center; }
+    .button, button.button { width: 100%; text-align: center; }
+}

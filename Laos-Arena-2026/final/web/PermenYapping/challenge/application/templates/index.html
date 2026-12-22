@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="lean">
+    <link rel="shortcut icon" type="image/png"
+        href="{{ url_for('static', filename='images/favicon.png') }}" />
+    <title>Candy Vault</title>
+    <link rel="stylesheet" href="/static/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/static/css/boxicons.min.css">
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo"> Candy </a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#home" class="nav__link active-link">Vault</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#api" class="nav__link">API Docs</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#about" class="nav__link">About</a>
+                    </li>
+                    <a href="#" class="button button--ghost">Support</a>
+                </ul>
+                <div class="nav__close" id="nav-close">
+                    <i class="bx bx-x"></i>
+                </div>
+                <img src="/static/images/nav-img.webp" alt="" class="nav__img">
+            </div>
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="bx bx-grid-alt"></i>
+            </div>
+        </nav>
+    </header>
+    <main class="main">
+        <section class="home container" id="home">
+            <div class="swiper home-swiper">
+                <div class="swiper-wrapper">
+                    <section class="swiper-slide">
+                        <div class="home__content grid">
+                            <div class="home__group">
+                                <img src="/static/images/home3-img.webp" alt="" class="home__img">
+                                <div class="home__indicator"></div>
+                                <div class="home__details-img">
+                                    <h4 class="home__details-title">The Keeper</h4>
+                                    <span class="home__details-subtitle">Guardian of the Vault</span>
+                                </div>
+                            </div>
+                            <div class="home__data">
+                                <h3 class="home__subtitle">#1 Sweetest Secret</h3>
+                                <h1 class="home__title">OPEN THE <br> CANDY <br> VAULT </h1>
+                                <p class="home__description">Behind the door lies a vault filled with treats guarded by
+                                    ancient spells. Only those who know the right words may pass.
+                                </p>
+                                <div class="home__buttons">
+                                    <a href="#login" class="book--now">
+                                        <img src="/static/images/svgviewer-output+(1)_3.svg" alt="" />
+                                    </a>
+                                    <a href="#api" class="button--link button--flex">API Docs &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="swiper-slide">
+                        <div class="home__content grid">
+                            <div class="home__group">
+                                <img src="/static/images/home3-img.webp" alt="" class="home__img">
+                                <div class="home__indicator"></div>
+                                <div class="home__details-img">
+                                    <h4 class="home__details-title">The Key</h4>
+                                    <span class="home__details-subtitle">Credentials</span>
+                                </div>
+                            </div>
+                            <div class="home__data">
+                                <h3 class="home__subtitle">#2 The Lock</h3>
+                                <h1 class="home__title">EMAIL <br> AND <br> PASSWORD </h1>
+                                <p class="home__description">Every vault needs a pair of keys. Yours is the email you
+                                    pair with the password you choose. Keep them safe, or the vault stays shut.
+                                </p>
+                                <div class="home__buttons">
+                                    <a href="#login" class="book--now">
+                                        <img src="/static/images/svgviewer-output+(1)_3.svg" alt="" />
+                                    </a>
+                                    <a href="#api" class="button--link button--flex">API Docs &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <section class="section login" id="login">
+            <div class="login__container container">
+                <h2 class="section__title">Unlock the Vault</h2>
+                <p class="login__description">Enter your credentials to open the doors to candy vault.</p>
+                <form action="/login" method="post" class="login__form">
+                    <input type="text" id="email" name="email" placeholder="Enter your email" class="login__input">
+                    <input type="password" id="password" name="password" placeholder="Enter your password"
+                        class="login__input">
+                    <button type="submit" id="unlock" class="book--now">
+                        <img src="/static/images/svgviewer-output+(1)_3.svg" alt="" />
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="section api" id="api">
+            <div class="api__container container">
+                <h2 class="section__title">API Documentation</h2>
+                <p class="api__description">The vault exposes a programmatic interface for automated access.</p>
+                <div class="api__card">
+                    <h3 class="api__endpoint"><span class="method">POST</span> /login</h3>
+                    <p class="api__desc">Authenticate and unlock the vault. Accepts two content types:</p>
+                    <div class="api__blocks">
+                        <div class="api__block">
+                            <h4>Form URL-encoded</h4>
+                            <pre>Content-Type: application/x-www-form-urlencoded
+
+email=member@permen.com&amp;password=s3cr3t</pre>
+                        </div>
+                        <div class="api__block">
+                            <h4>JSON</h4>
+                            <pre>Content-Type: application/json
+
+{
+  "email": "member@permen.com",
+  "password": "s3cr3t"
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section about" id="about">
+            <div class="about__container container">
+                <div class="about__data">
+                    <h3 class="about__subtitle">The Legend</h3>
+                    <h2 class="about__title">A Vault Full of Sweet Secrets</h2>
+                    <p class="about__description">Candy Vault has been sealed for ages. Many tried, few succeeded. The
+                        guardian only listens to those who speak the language of the vault itself.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <a href="#" class="scrollup" id="scroll-up" style="color: white;">&uarr;</a>
+</body>
+<script src="/static/js/swiper-bundle.min.js"></script>
+<script src="/static/js/scrollreveal.min.js"></script>
+<script>
+    const navMenu = document.getElementById("nav-menu"),
+        navToggle = document.getElementById("nav-toggle"),
+        navClose = document.getElementById("nav-close");
+
+    if (navToggle) {
+        navToggle.addEventListener("click", () => {
+            navMenu.classList.add("show-menu");
+        });
+    }
+
+    if (navClose) {
+        navClose.addEventListener("click", () => {
+            navMenu.classList.remove("show-menu");
+        });
+    }
+
+    const navLink = document.querySelectorAll(".nav__link");
+
+    function linkAction() {
+        const navMenu = document.getElementById("nav-menu");
+        navMenu.classList.remove("show-menu");
+    }
+    navLink.forEach((n) => n.addEventListener("click", linkAction));
+
+    let homeSwiper = new Swiper(".home-swiper", {
+        spaceBetween: 30,
+        loop: "true",
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true
+        }
+    });
+
+    let root = document.documentElement;
+
+    homeSwiper.on("transitionEnd", function (e) {
+        if (this.activeIndex == 1) {
+            root.style.setProperty(
+                "--body-color",
+                "linear-gradient(to right, #2E0916, #200A2B)"
+            );
+            root.style.setProperty("--sub", "#ff5b79");
+            root.style.setProperty("--title-color", "#ffffff");
+            root.style.setProperty(
+                "--container-color",
+                "linear-gradient(136deg, #2E0916, #200A2B)"
+            );
+        }
+    });
+
+    function scrollHeader() {
+        const header = document.getElementById("header");
+        if (this.scrollY >= 50) header.classList.add("scroll-header");
+        else header.classList.remove("scroll-header");
+    }
+    window.addEventListener("scroll", scrollHeader);
+
+    const sections = document.querySelectorAll("section[id]");
+
+    function scrollActive() {
+        const scrollY = window.pageYOffset;
+        sections.forEach((current) => {
+            const sectionHeight = current.offsetHeight,
+                sectionTop = current.offsetTop - 58,
+                sectionId = current.getAttribute("id");
+
+            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                document
+                    .querySelector(".nav__menu a[href*=" + sectionId + "]")
+                    .classList.add("active-link");
+            } else {
+                document
+                    .querySelector(".nav__menu a[href*=" + sectionId + "]")
+                    .classList.remove("active-link");
+            }
+        });
+    }
+    window.addEventListener("scroll", scrollActive);
+
+    function scrollUp() {
+        const scrollUp = document.getElementById("scroll-up");
+        if (this.scrollY >= 460) scrollUp.classList.add("show-scroll");
+        else scrollUp.classList.remove("show-scroll");
+    }
+    window.addEventListener("scroll", scrollUp);
+
+    const sr = ScrollReveal({
+        origin: "top",
+        distance: "60px",
+        duration: 2500,
+        delay: 400
+    });
+
+    sr.reveal(`.home-swiper`);
+    sr.reveal(`.login__container, .api__card`, {
+        interval: 100
+    });
+    sr.reveal(`.about__data`, { origin: "left" });
+</script>
+
+</html>

@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  spooktastic:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: spooktastic_chall
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1

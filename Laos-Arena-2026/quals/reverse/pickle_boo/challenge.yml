@@ -1,0 +1,22 @@
+name: "Pickle Boo"
+author: "Hi!Rebaaa"
+
+# support markdown & html tags
+description: |
+  Advance Safe pickle deserializing service powered by picklescan!(https://github.com/mmaitre314/picklescan)
+
+
+  Start challenge from: https://{{.host}}/{{.slug}}
+
+type: "StaticContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "LA26{n3xt_st3p_t0_3sc4p3}"
+
+
+provide: "./dist"
+
+dashboard:
+  type: "compose"
+  config: "./remote/docker-compose.yml"

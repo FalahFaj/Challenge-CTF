@@ -1,0 +1,21 @@
+name: "Countach"
+author: "kurumi"
+category: Misc
+type: StaticContainer
+value: 1000
+description: |
+  アブラカタブラ (Yeah)<br>
+  開けるよ pandora<br>
+  抑えきれないのさ (Ooh)<br>
+  謳うカサンドラ
+  <br><br>
+  <iframe width="100%" height="315" src="https://www.youtube.com/embed/eB2kswPDFaI?si=jZW-St7LCJI34Ept" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <br><br>
+  **Target:** `nc {{.host}} {{.port}}`
+provide: "./dist"
+flag: "LA26{abrakatabra_pandora_box_and_cassandra_quadratic_curve_via_ieee754_53bit_mantissa_and_david_gay_dtoa_paper}"
+flags:
+  - "LA26{abrakatabra_pandora_box_and_cassandra_quadratic_curve_via_ieee754_53bit_mantissa_and_david_gay_dtoa_paper}"
+container:
+  containerImage: "{{.slug}}:latest"
+  exposePort: 1337

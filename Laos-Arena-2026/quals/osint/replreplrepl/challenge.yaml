@@ -1,0 +1,17 @@
+name: "replreplrepl"
+author: "kurumi"
+category: OSINT
+description: |
+  "happy new year guys, maaf ini sbnrnya prank yg kita rencanain ( mff sbnr2 nya )"
+
+  aku dengar sebuah kisah jaman dahulu soal moralitas dalam Ai, hingga seorang hacker apt yang terkenal di event techcomfest. mungkin kamu bisa menemukan salah satu blognya yang dimaksud sebagai flagnya
+  
+  kata azuketto siapa tau bisa jadi chall osint.
+  
+  **Format Flag:** `LA26{link_medium_lengkap}`
+  *(Contoh: LA26{https://medium.com/@username/judul-artikel-hash})*
+type: "StaticAttachment"
+value: 100
+flags:
+  - "LA26{https://medium.com/@AureliusMaximus/apakah-ai-membunuh-etika-dan-moralitas-dalam-ctf-e49107bd19d9}"
+provide: "./dist"

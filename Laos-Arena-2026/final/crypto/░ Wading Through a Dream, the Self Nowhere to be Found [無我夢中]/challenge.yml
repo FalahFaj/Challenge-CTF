@@ -1,0 +1,13 @@
+name: "░ Wading Through a Dream, the Self Nowhere to be Found [無我夢中]"
+category: "Crypto"
+description: |
+  Every character bears a mark, a fingerprint forged through hundreds of rounds of hashing. The original letters have vanished, leaving behind only their cryptographic echoes.
+
+  Can you decipher the message hidden beneath 330 layers of repetition?
+type: "StaticAttachment"
+value: 1000
+flags:
+  - "LA26{Enwrap 330 Times in Long Swaths of Frozen Blood_8c363717}"
+author: "krgtw"
+provide: "./dist"
+

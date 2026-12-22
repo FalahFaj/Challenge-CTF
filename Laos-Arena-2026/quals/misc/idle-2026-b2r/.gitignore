@@ -1,0 +1,15 @@
+vendor/
+node_modules/
+.env
+*.log
+storage/logs/*.log
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*.php
+!bootstrap/cache/.gitignore
+src/public/uploads/*
+src/public/files/*
+src/public/error_log
+src/*.xlsx
+src/.env

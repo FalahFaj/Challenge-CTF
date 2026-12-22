@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Ransomware"
+author: "Hi!Rebaaa"
+description: |
+  Oh no, my file got encrypted, can u help me?
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{B4C0T_H4H4H4H4}"
+
+provide: "./dist"

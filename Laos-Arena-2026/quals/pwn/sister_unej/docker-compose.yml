@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  sister_unej:
+    build: .
+    container_name: pwn-sister_unej
+    ports:
+      - "4103:1337"
+    restart: unless-stopped

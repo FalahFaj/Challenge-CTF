@@ -1,0 +1,25 @@
+name: "udan-gledek"
+author: "kurumi"
+category: OSINT
+description: |
+  Menebak Foto Kiriman Viewers 🙏...
+  
+  Temukan lokasi pasti dari foto terlampir dan susun flag berdasarkan hierarki wilayah dan koordinat geografisnya.
+  
+  **Format Flag:**
+  `LA26{nama-provinsi_nama-kabupaten_nama-kecamatan_nama-jalan_latitude,longitude}`
+  
+  **Catatan Penting:**
+  - Gunakan huruf kecil semua (lowercase).
+  - Ganti spasi dengan tanda hubung (`-`).
+  - Untuk koordinat Latitude dan Longitude, ambil **hanya 1 digit di belakang koma** (contoh: `-6.8123` menjadi `-6.8`).
+  
+  **Contoh Dummy Flag:**
+  Jika lokasinya ada di Jalan Sudirman, Kecamatan Kaliwates, Kabupaten Jember, Jawa Timur di koordinat `-8.1, 113.7`, maka flag-nya adalah:
+  `LA26{jawa-timur_jember_kaliwates_sudirman_-8.1,113.7}`
+
+type: "StaticAttachment"
+value: 100
+flags:
+  - "LA26{jawa-barat_bandung-barat_cipatat_cicaringin_-6.8,107.3}"
+provide: "./dist"

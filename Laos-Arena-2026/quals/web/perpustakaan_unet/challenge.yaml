@@ -1,0 +1,16 @@
+name: "Perpustakaan Unet"
+author: "Ikantuk"
+category: Web
+description: |
+  Masih muda harus suka baca buku diperpus, bisa cari di sini
+type: "StaticContainer"
+value: 100
+flags:
+  - "LA26{Gak_semuanya_harus_lewat_form_input_kan}"
+provide: "./dist"
+container:
+  containerImage: "rsctf/2/perpustakaan-unet:latest"
+  exposePort: 5000
+dashboard:
+  type: "compose"
+  config: "./remote/docker-compose.yml"

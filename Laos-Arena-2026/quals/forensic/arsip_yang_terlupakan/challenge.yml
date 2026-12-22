@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Arsip yang Terlupakan"
+author: "LAOS Arena"
+category: "Forensics"
+description: |
+  Sebuah backup ZIP dilindungi password. Password tidak diberikan, tetapi beberapa file konfigurasi lama ikut terarsipkan dan satu di antaranya membocorkan petunjuk.
+  Ekstrak arsip dan temukan flag di file yang sengaja disembunyikan.
+  
+  Format Flag: LA26{...}
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{old_backups_never_forget}"
+
+provide: "./dist"

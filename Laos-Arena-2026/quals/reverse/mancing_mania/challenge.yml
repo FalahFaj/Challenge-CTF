@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Mancing Mania"
+author: "Hi!Rebaaa"
+description: |
+    I love fishing, which is why I learned the language of fish—to understand them better.
+    Wrap the flag with LA26{}.
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{m4nc1n9_m4n14_m4nt4p}"
+
+provide: "./dist"

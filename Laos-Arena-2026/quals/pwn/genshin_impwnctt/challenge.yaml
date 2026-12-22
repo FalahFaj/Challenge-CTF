@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Genshin Impwnctt"
+type: StaticContainer
+category: "Pwn"
+description: |
+  Eh ini gwe lagi suka sama tsaritsa, bantu kalahin ni boss `Ronova` dong. biar aku bisa hidup tenang sama dia, aku developer gamenya, tapi gatau cara ngalahin dia, dia kuat banget wok -Mihoyo.
+
+  `nc {{.host}} {{.port}}`
+flags:
+  - "LA26{mihoyo_pun_m3mberikan_hadiah_ke_kamu}"
+author: "SkyLumi"
+visible: true
+files: []
+provide: "./dist"
+container:
+  containerImage: "rsctf/2/genshin-impwnctt:latest"
+  exposePort: 1337

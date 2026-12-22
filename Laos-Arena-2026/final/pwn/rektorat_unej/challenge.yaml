@@ -1,0 +1,16 @@
+name: "Rektorat Unej - Portal Pengangkatan Rektor"
+author: "SkyLumi"
+category: Pwn
+description: |
+  This app better than SITA terbaru.
+
+  `nc {{.host}} {{.port}}`
+type: "StaticContainer"
+value: 1000
+flags:
+  - "LA26{r3kt0r4t_pwn3d_0RW_m4st3r_gg}"
+provide: "./dist"
+container:
+  containerImage: "{{.slug}}:latest"
+  exposePort: 1337
+

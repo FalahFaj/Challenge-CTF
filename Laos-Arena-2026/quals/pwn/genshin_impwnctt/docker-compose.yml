@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  genshin_impwnctt:
+    build: .
+    container_name: pwn-genshin_impwnctt
+    ports:
+      - "4100:1337"
+    restart: unless-stopped

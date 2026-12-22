@@ -1,0 +1,10 @@
+services:
+  unej_siakad:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: unej_siakad
+    ports:
+      - "1337:1337"
+      - "8080:8080"
+    restart: unless-stopped

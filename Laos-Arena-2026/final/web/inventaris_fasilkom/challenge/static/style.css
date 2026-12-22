@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --unej-primary: #003366;
+  --unej-primary-dark: #002244;
+  --unej-accent: #d4af37;
+  --unej-accent-hover: #b89528;
+  --bg-page: #f4f7fb;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --card-bg: #ffffff;
+  --border-color: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+nav.navbar {
+  background-color: var(--unej-primary) !important;
+  border-bottom: 3px solid var(--unej-accent) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 12px 24px;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9) !important;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+}
+
+/* Layout Wrappers */
+.content-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+}
+
+/* Auth Cards & Forms */
+.auth-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 51, 102, 0.08);
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.auth-header h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--unej-primary);
+  margin-bottom: 6px;
+}
+
+.auth-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Editor Field (Backwards Compatibility) */
+.editor-field {
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.editor-field__label-container {
+  margin-bottom: 6px;
+}
+
+.editor-field__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+  display: block;
+}
+
+.editor-field__container input,
+.editor-field__input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.editor-field__container input:focus,
+.editor-field__input:focus {
+  border-color: var(--unej-primary);
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.12);
+}
+
+/* Custom Buttons (Backwards Compatibility with existing JS event listeners) */
+.btn-custom {
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-custom .btn__container {
+  padding: 10px 18px;
+  font-size: 0.95rem;
+}
+
+.btn--primary-custom {
+  background-color: var(--unej-primary);
+  color: #ffffff;
+}
+
+.btn--primary-custom:hover {
+  background-color: var(--unej-primary-dark);
+}
+
+.btn-actions-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn-actions-group .btn-custom {
+  width: 100%;
+}
+
+#registerButton {
+  background-color: #f1f5f9;
+  color: var(--unej-primary);
+  border: 1.5px solid var(--border-color);
+}
+
+#registerButton:hover {
+  background-color: #e2e8f0;
+}
+
+.auth-links {
+  text-align: right;
+  margin: 10px 0 16px;
+}
+
+.auth-links a {
+  font-size: 0.88rem;
+  color: var(--unej-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+}
+
+/* Hide unneeded noise wrappers from old theme */
+.editor-field__bottom,
+.editor-field__noise,
+.btn__bottom,
+.btn__noise {
+  display: none !important;
+}
+
+/* Data Tables */
+.table-container {
+  background: var(--card-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  padding: 24px;
+}
+
+.table thead th {
+  background-color: var(--unej-primary) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 12px 14px;
+}
+
+.table tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+/* Modals */
+.modal-content {
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 32px rgba(0, 51, 102, 0.18);
+}
+
+.modal-header {
+  background-color: var(--unej-primary);
+  color: #ffffff;
+  border-bottom: 2px solid var(--unej-accent);
+}
+
+.modal-header .btn-close {
+  filter: brightness(0) invert(1);
+}
+
+/* Toasts */
+.toast-container {
+  z-index: 1090;
+}
+
+.toast {
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}

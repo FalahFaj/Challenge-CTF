@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Wordle"
+author: "Hi!Rebaaa"
+description: |
+  Your group is on a 365 day streak! 🔥
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{m4u_m41n_w0rdl3_d1_s3rv3r_TCP1P_4j4}"
+
+hints:
+  - "PERHATIKAN SETIAP CHAR YANG MENDEKATI BENAR"
+  - "PERHATIKAN flagSelector dan rowHash yang kemungkinan nya paling sedikit, dan darisitu bisa kalian iterasi wordlist nya -- Semangat"
+
+provide: "./dist"

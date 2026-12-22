@@ -1,0 +1,12 @@
+name: "GREATEST"
+author: "kurumi"
+category: Misc
+type: StaticAttachment
+value: 1000
+description: |
+  I thought I had already added the flag to the announcement before
+  <br><br>
+  <iframe width="100%" height="315" src="https://www.youtube.com/embed/PeitgWu6Yj8?si=iriaeYemx46WTkCV" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+flag: 'LA26{i_just_dont_have_any_idea_lol_about_making_another_chall_so_i_hope_you_enjoy_it}'
+flags:
+  - 'LA26{i_just_dont_have_any_idea_lol_about_making_another_chall_so_i_hope_you_enjoy_it}'

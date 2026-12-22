@@ -1,0 +1,6 @@
+services:
+  challenge:
+    build: .
+    ports:
+      - "5000"
+    privileged: true

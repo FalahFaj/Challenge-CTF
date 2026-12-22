@@ -1,0 +1,181 @@
+{% extends "layout.html" %} 
+{% block content %}
+<div class="container mt-4" style="max-width: 720px;">
+    <div class="card shadow-sm border-0" style="border-radius: 8px;">
+        <div class="card-header text-white py-3" style="background-color: var(--unej-primary); border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom: 2px solid var(--unej-accent);">
+            <h5 class="mb-0 fw-bold">Pengajuan Pengadaan Fasilitas & Aset Kampus</h5>
+            <small class="text-white-50">Sistem Informasi Manajemen Aset - Universitas Jember</small>
+        </div>
+        <div class="card-body p-4 bg-white">
+            <form id="dispatchForm">
+                <div class="mb-3">
+                    <label for="weaponName" class="form-label fw-semibold text-secondary">Nama Fasilitas / Aset</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="weaponName"
+                        placeholder="contoh: Komputer Server Riset Lab Komputasi"
+                        required
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="weaponPrice" class="form-label fw-semibold text-secondary">Estimasi Anggaran (USD / Satuan)</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="weaponPrice"
+                        placeholder="contoh: 2500"
+                        required
+                        min="0"
+                        step="0.01"
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="weaponNote" class="form-label fw-semibold text-secondary">Spesifikasi & Catatan Pengadaan (Mendukung Markdown)</label>
+                    <textarea
+                        class="form-control"
+                        id="weaponNote"
+                        rows="4"
+                        placeholder="Tuliskan catatan teknis dalam format Markdown..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label for="userEmail" class="form-label fw-semibold text-secondary">Email Penanggung Jawab / Penerima</label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="userEmail"
+                        placeholder="contoh: admin@unej.ac.id"
+                        required
+                    />
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100 py-2 fw-semibold"
+                    style="background-color: var(--unej-primary); border-color: var(--unej-primary);"
+                    id="dispatchWeaponButton"
+                >
+                    Simpan & Ajukan Pengadaan
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Handling Form Dispatch and Toasts -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const weaponNameInput = document.getElementById("weaponName");
+        const weaponPriceInput = document.getElementById("weaponPrice");
+        const weaponNoteInput = document.getElementById("weaponNote");
+        const userEmailInput = document.getElementById("userEmail");
+        const dispatchForm = document.getElementById("dispatchForm");
+        const toastContainer = document.getElementById("toastContainer");
+
+        function showToast(message, type = "success") {
+            const toastId = `toast${Date.now()}`;
+
+            const toastHTML = `
+              <div id="${toastId}" class="toast align-items-center text-bg-${type} border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                  <div class="toast-body text-center font-size-14">
+                    ${message}
+                  </div>
+                  <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+                </div>
+              </div>
+            `;
+
+            toastContainer.insertAdjacentHTML("beforeend", toastHTML);
+
+            const toastElement = document.getElementById(toastId);
+            if (toastElement) {
+                const bsToast = new bootstrap.Toast(toastElement, {
+                    delay: 5000,
+                });
+                bsToast.show();
+
+                toastElement.addEventListener("hidden.bs.toast", () => {
+                    toastElement.remove();
+                });
+            }
+        }
+
+        function validateInputs() {
+            const weaponName = weaponNameInput.value.trim();
+            const weaponPrice = weaponPriceInput.value.trim();
+            const weaponNote = weaponNoteInput.value.trim();
+            const userEmail = userEmailInput.value.trim();
+
+            if (!weaponName || !weaponPrice || !weaponNote || !userEmail) {
+                showToast("Semua bidang formulir wajib diisi.", "danger");
+                return false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(userEmail)) {
+                showToast("Format alamat email penerima tidak valid.", "danger");
+                return false;
+            }
+
+            if (isNaN(parseFloat(weaponPrice)) || parseFloat(weaponPrice) < 0) {
+                showToast("Estimasi anggaran harus berupa angka positif.", "danger");
+                return false;
+            }
+
+            return true;
+        }
+
+        async function handleDispatch(event) {
+            event.preventDefault();
+
+            if (!validateInputs()) return;
+
+            const name = weaponNameInput.value.trim();
+            const price = parseFloat(weaponPriceInput.value.trim());
+            const note = weaponNoteInput.value.trim();
+            const dispatched_to = userEmailInput.value.trim();
+
+            const dispatchButton = document.getElementById("dispatchWeaponButton");
+            dispatchButton.disabled = true;
+            dispatchButton.innerHTML = `
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                Memproses Pengajuan...
+            `;
+
+            try {
+                const response = await fetch("/weapons/dispatch", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ name, price, note, dispatched_to }),
+                });
+
+                const result = await response.text();
+
+                if (response.ok) {
+                    showToast(result, "success");
+                    dispatchForm.reset();
+                } else {
+                    showToast(result || "Gagal mengajukan pengadaan fasilitas.", "danger");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                showToast("Terjadi kesalahan pada sistem.", "danger");
+            } finally {
+                dispatchButton.disabled = false;
+                dispatchButton.textContent = "Simpan & Ajukan Pengadaan";
+            }
+        }
+
+        dispatchForm.addEventListener("submit", handleDispatch);
+    });
+</script>
+{% endblock %}

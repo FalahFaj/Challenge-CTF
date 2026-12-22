@@ -1,0 +1,13 @@
+services:
+  i_love_sveltekit:
+    build: ./app
+    image: my-svelte-gweh
+    restart: unless-stopped
+    environment:
+      - TERM=xterm
+      - FLAG=LA26{Idle_Tolong_Kalau_Majuin_Event_Jangan_Mendadak_248935619}
+    ulimits:
+      nproc: 65535
+      core: 0
+    ports:
+      - "12346:80"

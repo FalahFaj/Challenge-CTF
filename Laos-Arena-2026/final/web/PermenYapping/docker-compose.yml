@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  candyvault:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: permen_yapping
+    restart: unless-stopped
+    ports:
+      - "1330:1337"
+    environment:
+      - MONGO_URI=mongodb://127.0.0.1:27017/candyvault
+      - PYTHONDONTWRITEBYTECODE=1

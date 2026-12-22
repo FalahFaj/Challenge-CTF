@@ -1,0 +1,54 @@
+{% extends "layout.html" %} 
+{% block content %}
+<div class="container mt-4" style="max-width: 1000px;">
+    <div class="table-container bg-white rounded-3 shadow-sm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+            <div>
+                <h4 class="fw-bold mb-1" style="color: var(--unej-primary);">Daftar Inventaris Fasilitas & Aset</h4>
+                <p class="text-muted small mb-0">Data fasilitas yang telah dialokasikan dan dicatat pada sistem</p>
+            </div>
+            {% if user.role == 'admin' %}
+            <div>
+                <a href="/weapons/dispatch" class="btn btn-sm btn-primary px-3 fw-semibold" style="background-color: var(--unej-primary); border-color: var(--unej-primary);">
+                    Pengadaan Baru
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if weapons.length > 0 %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 5%;">#</th>
+                        <th scope="col" style="width: 25%;">Nama Fasilitas / Aset</th>
+                        <th scope="col" style="width: 15%;">Anggaran</th>
+                        <th scope="col" style="width: 25%;">Dialokasikan Ke</th>
+                        <th scope="col">Catatan & Lampiran</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for weapon in weapons %}
+                    <tr>
+                        <th scope="row" class="text-center">{{ loop.index }}</th>
+                        <td class="fw-semibold">{{ weapon.name }}</td>
+                        <td>${{ weapon.price }}</td>
+                        <td><span class="badge bg-light text-dark border">{{ weapon.dispatched_to }}</span></td>
+                        <td>{{ weapon.note | safe }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <p class="text-muted mb-3">Belum ada data fasilitas atau aset yang dialokasikan untuk akun ini.</p>
+            {% if user.role == 'admin' %}
+            <a href="/weapons/dispatch" class="btn btn-outline-primary btn-sm">Mulai Buat Pengadaan Fasilitas</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

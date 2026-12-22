@@ -1,0 +1,16 @@
+name: "programmer magang idLe"
+author: "kurumi-"
+category: Misc
+description: |
+  Adya programmer magang di project IDLe lagi blunder, dibilangin jangan ninggalin endpoint debug di production masih aja ngeyel, malah ragebaiting minta attack web nya, giliran server kena jebol baru nanya bug, apalah.
+  Flag ada di /root/flag.txt dengan format LA26{...}
+type: "StaticContainer"
+value: 100
+flags:
+  - "LA26{r00t_4cc3ss_gr4nt3d}"
+provide: "./chall.zip"
+container:
+  containerImage: "rsctf/2/programmer-magang-idle:latest"
+  exposePort: 80
+  memoryLimit: 512
+

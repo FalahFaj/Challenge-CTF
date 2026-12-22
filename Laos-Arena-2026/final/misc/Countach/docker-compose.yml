@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  countach:
+    build: .
+    ports:
+      - "1337:1337"
+    environment:
+      - FLAG=LA26{abrakatabra_pandora_box_and_cassandra_quadratic_curve_via_ieee754_53bit_mantissa_and_david_gay_dtoa_paper}
+    restart: unless-stopped

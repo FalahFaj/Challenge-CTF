@@ -1,0 +1,13 @@
+name: "▒ Like the Naraka of Avīci and Raurava [阿鼻叫喚]"
+category: "Crypto"
+description: |
+  A secret was sealed with a key born from the very message it protects. Each byte conceals another, and the boundary between the lock and the treasure has all but disappeared.
+
+  Listen closely to the silence between the bits. Perhaps the secret already knows how to reveal itself.
+type: "StaticAttachment"
+value: 1000
+flags:
+  - "LA26{Revel with Soundless Applause, Impale in Voiceless Sorrow_d165562d}"
+author: "krgtw"
+provide: "./dist"
+

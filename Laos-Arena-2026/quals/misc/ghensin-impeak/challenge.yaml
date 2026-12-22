@@ -1,0 +1,17 @@
+name: "ghensin imPEAK"
+author: "kurumi"
+category: Misc
+description: |
+  Aku sangat suka lore di ghensin, sehingga aku memutuskan untuk menuju ke sebuah tempat di monstad tempat banyak sekali rak buku berjejeran. Di dalamnya aku menemui banyak buku menarik dan...orang yang menarik (?), namanya adalah ela musk. 
+
+  Unduh catatan perjalananku, lalu hubungkan ke server untuk menguji pengetahuanmu tentang lore ini!
+  
+  `nc {{.host}} {{.port}}`
+type: "StaticContainer"
+value: 100
+flags:
+  - "LA26{if_you_find_this_website:https://wiki.hoyolab.com/pc/genshin/entry/4901#1_then_you_find_everything_about_her}"
+provide: "./dist"
+container:
+  containerImage: "rsctf/2/ghensin-impeak:latest"
+  exposePort: 1337

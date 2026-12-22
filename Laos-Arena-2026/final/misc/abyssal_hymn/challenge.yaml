@@ -1,0 +1,31 @@
+name: "Abyssal Hymn"
+author: "kurumi"
+category: Misc
+type: StaticContainer
+value: 500
+exposePort: 1337
+description: |
+  霧の夢に眠る綿津見<br>
+  器重ね 軋む檻<br>
+  割れて白く 夢は紅 染めて<br>
+  わらべうたは 途絶え消えた<br><br>
+  <i>"Magic pages open wide, spilling secrets from inside.<br>
+  Forty-eight vessels sink into the misty dream, bound in a cycle of reincarnation..."</i>
+  <br><br>
+  <iframe width="100%" height="315" src="https://www.youtube.com/embed/Snvkb-GOuBw?si=RMdNY0yID6IGye6M" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <br><br>
+  author: kurumi
+  <br><br>
+  **Target:** `nc {{.host}} {{.port}}`
+flag: "LA26{utsuwa_kasane_kishimu_ori_48_byte_static_ascii_vessels_in_the_abyssal_hymn}"
+flags:
+  - "LA26{utsuwa_kasane_kishimu_ori_48_byte_static_ascii_vessels_in_the_abyssal_hymn}"
+provide: "./dist"
+container:
+  flagTemplate: "LA26{utsuwa_kasane_kishimu_ori_48_byte_static_ascii_vessels_in_the_abyssal_hymn}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 256
+  cpuCount: 1
+  storageLimit: 256
+  exposePort: 1337
+  enableTrafficCapture: false

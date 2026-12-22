@@ -1,0 +1,21 @@
+name: "Inventaris Fasilkom"
+author: "Ikantuk"
+category: Web (whitebox)
+type: StaticContainer
+exposePort: 1337
+description: |
+  Fakultas Ilmu Komputer Universitas Jember baru saja meluncurkan sistem manajemen inventaris dan pengadaan fasilitas kampus baru.
+  <br><br>
+  Kabarnya, seorang staf pengelola meninggalkan catatan rahasia mengenai pengadaan ruangan dan fasilitas kampus di dalam arsip sistem yang hanya bisa diakses oleh administrator.
+  <br><br>
+  Dapatkah Anda menemukan celah untuk membaca dokumen rahasia tersebut?
+  <br><br>
+  **Target Web:** `http://{{.host}}:{{.port}}`<br>
+  **Webmail Mahasiswa:** `http://{{.host}}:{{.port}}/webmail` (atau `http://{{.host}}:8080`)
+flag: 'LA26{When_yah_fasilkom_ada_tambahan_ruang_saat_ini_kurang_banget_dah}'
+flags:
+  - 'LA26{When_yah_fasilkom_ada_tambahan_ruang_saat_ini_kurang_banget_dah}'
+provide: "./dist"
+container:
+  containerImage: "{{.slug}}:latest"
+  exposePort: 1337

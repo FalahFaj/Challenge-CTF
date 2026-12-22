@@ -1,0 +1,19 @@
+name: "Permen yapping"
+author: "Ikantuk"
+category: Web (blackbox)
+type: StaticContainer
+exposePort: 1337
+description: |
+  Permen
+  <br><br>
+  Mau lihat permen aja perlu daftar, mana gak dikasih cred.
+  <br><br>
+  Udah, gak usah kebanyakan yapping, coba cari aja.
+  <br><br>
+  **Target:** `http://{{.host}}:{{.port}}`
+flag: 'LA26{Jangan_kebanyakan_makan_permen_yapping_nanti_jadi_ambacong}'
+flags:
+  - 'LA26{Jangan_kebanyakan_makan_permen_yapping_nanti_jadi_ambacong}'
+container:
+  containerImage: "{{.slug}}:latest"
+  exposePort: 1337

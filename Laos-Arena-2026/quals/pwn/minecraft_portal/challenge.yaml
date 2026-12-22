@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Minecraft Portal Dimension"
+type: StaticContainer
+category: "Pwn"
+description: |
+  Kamu menemukan portal *Nether* yang belum dinyalakan. nah gimana nyalainnya weh, developernya aja lupa nyambungin flint and steel ke kodenya?
+
+  `nc {{.host}} {{.port}}`
+flags:
+  - "LA26{you_entered_nether_dimension!!_what_about_next_dimension?}"
+author: "SkyLumi"
+visible: true
+files: []
+provide: "./dist"
+container:
+  containerImage: "rsctf/2/minecraft-portal-dimension:latest"
+  exposePort: 1337

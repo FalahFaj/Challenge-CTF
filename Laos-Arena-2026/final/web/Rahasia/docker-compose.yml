@@ -1,0 +1,25 @@
+services:
+  app:
+    build: 
+      context: ./app
+    ports:
+      - "8056:80"
+    depends_on:
+      - db
+    restart: always
+    environment:
+      USERPASSWORD: password
+      FLAG: LA26{Rahasia_mah_rahasia_aja_mas_tapi_kok_ditulis_di_sini}
+      DB_HOST: db
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_NAME: secretbox
+      DB_PORT: 5432
+  db:
+    build: ./db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: secretbox
+    ports:
+      - "5432:5432"

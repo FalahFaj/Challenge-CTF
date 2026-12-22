@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Login Tengah Malam"
+author: "LAOS Arena"
+category: "Forensics"
+description: |
+  Server latihan diretas selama beberapa menit. Log akses berisi banyak request normal dan beberapa request mencurigakan.
+  Identifikasi endpoint yang dipakai penyerang dan token yang dibocorkan.
+  
+  Format Flag: LA26{...}
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{midnight_logs_tell_all}"
+
+provide: "./dist"

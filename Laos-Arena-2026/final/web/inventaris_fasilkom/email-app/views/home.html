@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webmail Mahasiswa - Universitas Jember</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <style>
+        :root {
+            --unej-primary: #003366;
+            --unej-secondary: #002244;
+            --unej-accent: #e6a100;
+            --bg-light: #f4f6f9;
+        }
+        body {
+            background-color: var(--bg-light);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header-bar {
+            background-color: var(--unej-primary);
+            color: #fff;
+            padding: 14px 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--unej-accent);
+        }
+        .header-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 0.3px;
+        }
+        .header-subtitle {
+            font-size: 0.85rem;
+            color: #d1e2f2;
+            margin: 0;
+        }
+        .info-card {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--unej-primary);
+            border-radius: 4px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            color: #0c3866;
+        }
+        .card-main {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 24px;
+        }
+        .table thead th {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            color: #495057;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .table td {
+            font-size: 0.92rem;
+            vertical-align: middle;
+        }
+        .badge-recipient {
+            background-color: #e3edf7;
+            color: #003366;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .email-body {
+            background-color: #fdfdfd;
+            border: 1px dashed #ced4da;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        footer {
+            margin-top: auto;
+            background: #ffffff;
+            border-top: 1px solid #e9ecef;
+            padding: 14px 0;
+            font-size: 0.85rem;
+            color: #6c757d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-bar">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="header-title">Webmail Mahasiswa - Universitas Jember</h1>
+                <p class="header-subtitle">Layanan Pesan Masuk Resmi Akademik UNEJ</p>
+            </div>
+            <div>
+                <a href="/deleteall" class="btn btn-sm btn-outline-light" onclick="return confirm('Apakah Anda yakin ingin menghapus seluruh pesan?')">Kosongkan Kotak Masuk</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid py-4">
+        <div class="info-card d-flex justify-content-between align-items-center">
+            <div>
+                Alamat email Anda saat ini: <strong>mahasiswa@mail.unej.ac.id</strong>
+            </div>
+            <div>
+                <span class="badge bg-secondary">Total Pesan: {{ result.length }}</span>
+            </div>
+        </div>
+
+        <div class="card-main">
+            <h2 class="h5 mb-3 text-secondary">Kotak Masuk (Inbox)</h2>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 20%;">Pengirim (From)</th>
+                            <th scope="col" style="width: 25%;">Penerima (To)</th>
+                            <th scope="col">Isi Pesan (Content)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if result.length > 0 %}
+                            {% for item in result %}
+                                <tr>
+                                    <td><strong>{{ item.Raw.From }}</strong></td>
+                                    <td><span class="badge-recipient">{{ item.Raw.To[0] }}</span></td>
+                                    <td>
+                                        <div class="email-body">{{ item.Content.Body }}</div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center py-4 text-muted">
+                                    Kotak masuk kosong. Belum ada email baru yang diterima.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container-fluid">
+            <span>Universitas Jember &copy; 2026. Sistem Informasi Akademik & Kemahasiswaan.</span>
+        </div>
+    </footer>
+</body>
+</html>

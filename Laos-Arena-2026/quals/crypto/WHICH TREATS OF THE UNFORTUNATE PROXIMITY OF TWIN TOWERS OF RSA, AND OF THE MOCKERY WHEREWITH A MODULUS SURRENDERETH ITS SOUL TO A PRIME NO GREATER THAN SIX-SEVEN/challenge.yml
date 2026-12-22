@@ -1,0 +1,12 @@
+name: "WHICH TREATS OF THE UNFORTUNATE PROXIMITY OF TWIN TOWERS OF RSA, AND OF THE MOCKERY WHEREWITH A MODULUS SURRENDERETH ITS SOUL TO A PRIME NO GREATER THAN SIX-SEVEN"
+category: "Cryptography"
+description: |
+  To protect his final treasure, an alchemist raised two towering monoliths of arithmetic, believing no traveler could ever sever them. Yet in his folly, he raised the twin pillars so close together that a child might bridge the gap with the simple rule of Master Fermat. Beyond this gate lies an iron chest sealed by yet another puzzle—where one guardian is a colossus, but the other no mightier than sixty-and-seven years. Cleave the proximate giants, shame the tiny sentinel, and plunder the casket.
+  
+  Flag format: LA26{...} (inside the zip)
+type: "StaticAttachment"
+value: 1000
+flags:
+  - "LA26{When_bro_uses_RSA_encryption_to_talk_shit_behind_my_back_but_I_lowkey_just_factor_his_private_key_because_I_know_he_picked_67_as_one_of_his_primes}"
+author: "krgtw"
+provide: "./dist"

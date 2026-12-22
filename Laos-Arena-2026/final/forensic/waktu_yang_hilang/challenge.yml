@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Waktu yang Hilang"
+author: "LAOS Arena"
+category: "Forensics"
+description: |
+  Sebuah workstation diduga dipakai untuk mencuri dokumen. Pelaku menghapus file dan mengubah timezone sistem.
+  Pulihkan file yang dihapus, korelasikan timestamp dengan timezone yang benar, dan temukan flag.
+  
+  Format Flag: LA26{...}
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{timestamps_need_context}"
+
+provide: "./dist"

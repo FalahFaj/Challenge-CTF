@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Memori Tidak Pernah Bohong"
+author: "LAOS Arena"
+category: "Forensics"
+description: |
+  Laptop korban dimatikan secara paksa setelah menjalankan program mencurigakan. Image memori dibuat sebelum perangkat mati.
+  Identifikasi proses mencurigakan, command line-nya, dan string yang memuat flag.
+  
+  Format Flag: LA26{...}
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{volatile_evidence_matters}"
+
+provide: "./dist"

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "SISTER Unej - Portal Konsultasi Dosen Wali"
+type: StaticContainer
+category: "Pwn"
+description: |
+  Portal konsultasi dosen wali SISTER Unej, coba hek krs mu biar cepet wisuda
+
+  `nc {{.host}} {{.port}}`
+flags:
+  - "LA26{s1st3r_c4n4ry_byp4ss3d_r3t2l1bc}"
+author: "SkyLumi"
+visible: true
+files: []
+provide: "./dist"
+container:
+  containerImage: "rsctf/2/sister-unej-portal-konsultasi-dosen-wali:latest"
+  exposePort: 1337

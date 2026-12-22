@@ -1,0 +1,142 @@
+{% extends "layout.html" %}
+{% block content %}
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>SIAKAD</h2>
+      <p>Universitas Jember</p>
+    </div>
+
+    <div class="editor-field editor-field__textbox">
+      <div class="editor-field__label-container">
+        <label class="editor-field__label" for="email">Alamat Email Kampus</label>
+      </div>
+      <div class="editor-field__container">
+        <input type="email" id="email" class="editor-field__input" placeholder="contoh: nama@mail.unej.ac.id" />
+      </div>
+    </div>
+
+    <div class="editor-field editor-field__textbox">
+      <div class="editor-field__label-container">
+        <label class="editor-field__label" for="password">Kata Sandi</label>
+      </div>
+      <div class="editor-field__container">
+        <input id="password" type="password" class="editor-field__input" placeholder="Masukkan kata sandi" />
+      </div>
+    </div>
+
+    <div class="auth-links">
+      <a href="/reset-password">Lupa Kata Sandi?</a>
+    </div>
+
+    <div class="btn-actions-group">
+      <div class="btn-custom btn--primary-custom" id="loginButton">
+        <div class="btn__container">Masuk</div>
+      </div>
+      <div class="btn-custom" id="registerButton">
+        <div class="btn__container">Daftar Akun</div>
+      </div>
+    </div>
+  </div>
+  
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Select input fields and buttons
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const loginButton = document.getElementById('loginButton');
+    const registerButton = document.getElementById('registerButton');
+    const toastContainer = document.getElementById('toastContainer');
+
+    // Function to create and show Bootstrap Toasts
+    function showToast(message, type = 'success') {
+      const toastId = `toast${Date.now()}`;
+
+      const toastHTML = `
+        <div class="d-flex" style="justify-content: center;">
+          <div style="width: 100%;" id="${toastId}" class="toast align-items-center text-bg-${type} border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+              <div class="toast-body" style="text-align: center; font-size: 14px;">
+                ${message}
+              </div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+
+      const toastElement = document.getElementById(toastId);
+      const bsToast = new bootstrap.Toast(toastElement, { delay: 5000 });
+      bsToast.show();
+
+      // Remove the toast from DOM after it hides
+      toastElement.addEventListener('hidden.bs.toast', () => {
+        toastElement.remove();
+      });
+    }
+
+    // Function to validate inputs
+    function validateInputs() {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+      if (!email || !password) {
+        showToast('Email dan Kata Sandi wajib diisi.', 'danger');
+        return false;
+      }
+      return true;
+    }
+
+    // Function to handle form submission
+    async function handleSubmit(action) {
+      if (!validateInputs()) return;
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      try {
+        const response = await fetch(`/${action}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const result = await response.text();
+
+        if (response.ok) {
+          showToast(result, 'success');
+          if (action === 'login') {
+            setTimeout(() => {
+              window.location.href = '/weapons';
+            }, 1200);
+          } else {
+            // Clear input fields after successful registration
+            emailInput.value = '';
+            passwordInput.value = '';
+          }
+        } else {
+          showToast(result || 'Terjadi kesalahan.', 'danger');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Terjadi kesalahan pada sistem.', 'danger');
+      }
+    }
+
+    // Event Listeners for Buttons
+    loginButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      handleSubmit('login');
+    });
+
+    registerButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      handleSubmit('register');
+    });
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+name: "WHICH TREATS OF THE PERIL OF NARROW PATHS, WHEREIN AN IMPATIENT SENTRY EMPLOYETH A KEY OF MERE PEASANT STATURE AND THE SAME COUNTERPANE TWICE"
+category: "Cryptography"
+description: |
+  A haughty castellano boasted that his vault was locked by cipher-craft unbroken by mortal hands. Yet the squire who forged the ward was so indolent that he forged a key scarcely sturdier than a common twig, easily guessed before the sun hath set. Worse still, two royal dispatches were sent abroad cloaked under the very same enchanted veil! Strike down the puny lock to claim the first token, then strip the twin couriers of their shared disguise to uncover the rest.
+  
+  Flag format: LA26{part1_part2}
+type: "StaticAttachment"
+value: 1000
+flags:
+  - "LA26{brut3_f0rc1ng_sm4ll_k3ys_n0nc3_r3us3_ru1ns_str34ms}"
+author: "krgtw"
+provide: "./dist"

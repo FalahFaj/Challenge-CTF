@@ -1,0 +1,22 @@
+name: "Rahasia"
+author: "Ikantuk"
+category: Web (whitebox)
+type: StaticContainer
+exposePort: 1337
+description: |
+  Secret
+  <br><br>
+  Carrying secrets that deserve a better hiding place?
+  Welcome to your personal vault — only you can see what's inside.
+  <br><br>
+  Someone left a secret in the archives that isn't yours.
+  Find a way to read it.
+  <br><br>
+  **Target:** `http://{{.host}}:{{.port}}`
+flag: 'LA26{Rahasia_mah_rahasia_aja_mas_tapi_kok_ditulis_di_sini}'
+flags:
+  - 'LA26{Rahasia_mah_rahasia_aja_mas_tapi_kok_ditulis_di_sini}'
+provide: "./dist"
+container:
+  containerImage: "{{.slug}}:latest"
+  exposePort: 1337

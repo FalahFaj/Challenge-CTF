@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  perpus-warmup:
+    build: .
+    container_name: perpus_warmup_ctf
+    ports:
+      - "5000:5000"
+    environment:
+      - FLAG=LA26{Gak_semuanya_harus_lewat_form_input_kan}
+    restart: always

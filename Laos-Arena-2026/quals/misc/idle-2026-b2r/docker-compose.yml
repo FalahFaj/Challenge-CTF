@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  idle-2026-b2r:
+    build: .
+    container_name: idle-2026-b2r
+    ports:
+      - "8080:80"
+    restart: unless-stopped

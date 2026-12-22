@@ -1,0 +1,15 @@
+name: "Above the Sea of Clouds"
+author: "kurumi"
+category: OSINT
+description: |
+  I just found out that Linz—the runner-up of Cyber Breaker Season 2—was once a speaker in Laos...wait..sh😺️t i almost forgot to separate iv and key from script. they should be in a secure place now.
+
+  aku harap laos admin tidak membocorkan isi notif instagramnya. iv? hmm...di instagramku mungkin? 
+  anyways, lupakan saja mending dengerin ini:
+  <br><br>
+  <iframe width="100%" height="315" src="https://www.youtube.com/embed/LsgOFBdHNF8?si=puUvHFffIW46uQ15" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+type: "StaticAttachment"
+value: 1000
+flags:
+  - "LA26{https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.reddit.com%2Fr%2FGenshin_Memepact%2Fcomments%2F1hh7aao%2Fgive_me_your_mavuika_memes%2F&ved=0CBcQjRxqFwoTCOD657fhvpcDFQAAAAAdAAAAABAF&opi=89978449}"
+provide: "./dist"

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Vault</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <% if (message) { %>
+                <p class="message-ok"><%= message %></p>
+            <% } %>
+
+            <% if (error) { %>
+                <p class="message-err"><%= error %></p>
+            <% } %>
+
+            <h1>Secret Vault</h1>
+            <div class="subtitle">A Place to Keep Your Secrets Safe</div>
+            <div class="divider"></div>
+
+            <div class="description">
+                A place to keep your secrets safe and hidden.
+                Log in to view your own, or create a new one that only you can see.
+            </div>
+
+            <div class="buttons">
+                <a href="/login" class="button">Log In</a>
+                <a href="/signup" class="button">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

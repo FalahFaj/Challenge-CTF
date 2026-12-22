@@ -1,0 +1,16 @@
+name: "Kantin Unej v2.0 (beta)"
+author: "SkyLumi"
+category: Pwn
+description: |
+  Kantin unej pada fomo qris, gwe akan lebih larp lagi, dengan bikin aplikasi kantinnya hahahahha, fight me gacoan, punya gwe lebih aman appnya.
+
+  `nc {{.host}} {{.port}}`
+type: "StaticContainer"
+value: 1000
+flags:
+  - "LA26{h34p_k4nt1n_tc4ch3_p01s0n3d_ny4m_ny4m}"
+provide: "./dist"
+container:
+  containerImage: "rsctf/2/kantin-unej-v2-0-beta:latest"
+  exposePort: 1337
+

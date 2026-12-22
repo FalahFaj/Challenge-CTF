@@ -1,0 +1,16 @@
+name: "halu"
+author: "kurumi"
+category: OSINT
+description: |
+  Kemarin aku sempet nonton debut vtuber baru dari asobi mawaritai, dari situ aku kepikiran untuk melakukan trip ke jepang!
+
+  Note: Untuk terhubung dengan server gunakan command "nc <host/ip> <port>"
+  `nc {{.host}} {{.port}}`
+type: "StaticAttachment"
+value: 100
+flags:
+  - "LA26{jangan_lupa_nonton_debut_my_kisah:https://www.youtube.com/@SorashinaSopia}"
+provide: "./dist"
+dashboard:
+  type: "compose"
+  config: "./remote/docker-compose.yml"

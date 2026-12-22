@@ -1,0 +1,22 @@
+name: "Aishite Aishite Aishite"
+author: "kurumi"
+category: OSINT
+type: StaticContainer
+exposePort: 1337
+description: |
+  Aishite Aishite Aishite
+  <br><br>
+  <div style="text-align: center;">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/Q2GSUd-rhlE?si=vUBZlynhuoa_UheY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="max-width: 100%;"></iframe>
+  </div>
+  <br><br>
+  egg before vampire and vampire before cat, that what i've said<br>
+  they know who Zeta is now, but do people know who she was before?
+  <br><br>
+  **Target:** `nc {{.host}} {{.port}}`
+flag: 'LA26{"A a a! Mission Sutaato! Aku Vestia Zeta dari holoID gen 3!"}'
+flags:
+  - 'LA26{"A a a! Mission Sutaato! Aku Vestia Zeta dari holoID gen 3!"}'
+container:
+  containerImage: "{{.slug}}:latest"
+  exposePort: 1337

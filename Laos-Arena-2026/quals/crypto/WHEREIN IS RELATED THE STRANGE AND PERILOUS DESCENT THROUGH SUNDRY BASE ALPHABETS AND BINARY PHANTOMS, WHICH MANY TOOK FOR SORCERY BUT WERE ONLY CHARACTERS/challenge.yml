@@ -1,0 +1,12 @@
+name: "WHEREIN IS RELATED THE STRANGE AND PERILOUS DESCENT THROUGH SUNDRY BASE ALPHABETS AND BINARY PHANTOMS, WHICH MANY TOOK FOR SORCERY BUT WERE ONLY CHARACTERS"
+category: "Cryptography"
+description: |
+  Our noble knight, mistaking a cluster of windmill gears for enchanted giants, hath stumbled upon an arcane scroll writ entirely in ones and zeroes. Lo, beneath this mechanical veil lieth another, and beneath that yet another—each masquerading as sorcery to baffle the uninitiated. Take up your lance, peel back the nested skins of base and byte, and restore plain speech to the kingdom.
+  
+  Flag format: LA26{...}
+type: "StaticAttachment"
+value: 1000
+flags:
+  - "LA26{m4ny_ways_t0_repre5en7_4_57ring}"
+author: "krgtw"
+provide: "./dist"

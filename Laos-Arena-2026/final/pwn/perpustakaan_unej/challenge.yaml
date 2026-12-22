@@ -1,0 +1,16 @@
+name: "Perpustakaan Unej"
+author: "SkyLumi"
+category: Pwn
+description: |
+  Aku kan lagi skripsi ya, trus saat ke perpus aku dikasi app ginian, ini apaan deh.
+
+  `nc {{.host}} {{.port}}`
+type: "StaticContainer"
+value: 1000
+flags:
+  - "LA26{FLAGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH}"
+provide: "./dist"
+container:
+  containerImage: "rsctf/2/perpustakaan-unej:latest"
+  exposePort: 1337
+

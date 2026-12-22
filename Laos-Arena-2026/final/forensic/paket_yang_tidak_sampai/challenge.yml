@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/ctfify/refs/heads/master/function/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Paket yang Tidak Sampai"
+author: "LAOS Arena"
+category: "Forensics"
+description: |
+  Tim SOC menangkap lalu lintas jaringan dari mesin yang terinfeksi. Penyerang mengirim data secara terpecah melalui beberapa paket DNS.
+  Rekonstruksi payload DNS dan ambil flag dari hasil decode.
+  
+  Format Flag: LA26{...}
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "LA26{dns_packets_carry_data}"
+
+provide: "./dist"
